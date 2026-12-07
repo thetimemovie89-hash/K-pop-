@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d19">
+<title>Какой ты K-pop айдол?</title>
+
+<style>
+:root {
+  --bg: #100d19;
+  --panel: #211a30;
+  --text: #f8f4ff;
+  --muted: #b7adc8;
+  --accent: #d7a8ff;
+  --pink: #ff9fce;
+  --line: rgba(255,255,255,.11);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 10%, #57336b55, transparent 35%),
+    radial-gradient(ellipse at 90% 90%, #8b376055, transparent 35%),
+    var(--bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 720px;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #e7d8f8;
+  font-size: 12px;
+  letter-spacing: 5px;
+}
+
+.card {
+  padding: 35px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #261e36, #171321);
+  border: 1px solid var(--line);
+  box-shadow: 0 25px 80px #0006;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: clamp(35px, 7vw, 55px);
+  line-height: 1.05;
+  margin: 0 0 18px;
+}
+
+h2 {
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.2;
+  margin: 0 0 22px;
+}
+
+.highlight {
+  color: var(--pink);
+}
+
+.description {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.chip {
+  padding: 9px 13px;
+  border-radius: 30px;
+  background: #ffffff09;
+  border: 1px solid var(--line);
+  color: #d8cce8;
+  font-size: 12px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.primary {
+  min-height: 52px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 14px;
+  color: #21142c;
+  font-weight: bold;
+  background: linear-gradient(100deg, #e5baff, #ffb6d8);
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #d7a8ff33;
+}
+
+.secondary {
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 13px;
+  background: #ffffff09;
+  border: 1px solid var(--line);
+  color: white;
+}
+
+.secondary:hover {
+  background: #ffffff18;
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.counter {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.progress {
+  height: 5px;
+  background: #ffffff15;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--pink));
+  transition: width .3s;
+}
+
+.question {
+  font-size: 25px;
+  line-height: 1.35;
+  margin-bottom: 22px;
+}
+
+.answers {
+  display: grid;
+  gap: 11px;
+}
+
+.answer {
+  width: 100%;
+  min-height: 60px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #ffffff08;
+  color: white;
+}
+
+.answer:hover {
+  border-color: var(--accent);
+  background: #d7a8ff15;
+}
+
+.answer.selected {
+  border-color: var(--accent);
+  background: #d7a8ff22;
+}
+
+.letter {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #ffffff12;
+  color: #d9c4ef;
+  font-weight: bold;
+}
+
+.answer.selected .letter {
+  background: var(--accent);
+  color: #21142c;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.result-icon {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  border-radius: 23px;
+  background: #d7a8ff22;
+  border: 1px solid #d7a8ff55;
+  margin-bottom: 22px;
+}
+
+.result-name {
+  color: var(--pink);
+}
+
+.result-copy {
+  color: #d5ccdf;
+  line-height: 1.8;
+  font-size: 15px;
+  margin: 20px 0;
+}
+
+.quote {
+  border-left: 2px solid var(--pink);
+  padding: 12px 0 12px 16px;
+  color: #f4d8e9;
+  font-style: italic;
+  margin: 25px 0;
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 28px;
+}
+
+.trait {
+  padding: 9px 13px;
+  border-radius: 30px;
+  background: #ffffff0d;
+  color: #e5d9ef;
+  font-size: 12px;
+}
+
+.footer {
+  text-align: center;
+  color: #82788f;
+  font-size: 11px;
+  margin-top: 18px;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 520px) {
+  body {
+    padding: 15px 10px;
+  }
+
+  .card {
+    padding: 25px 20px;
+    border-radius: 21px;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<div class="brand">✦ WEB GIFTS ✦</div>
+
+<!-- СТАРТОВЫЙ ЭКРАН -->
+
+<section class="card" id="startScreen">
+
+<div class="eyebrow">K-pop personality test</div>
+
+<h1>
+Какой ты<br>
+<span class="highlight">K-pop айдол?</span>
+</h1>
+
+<p class="description">
+Представь, что ты дебютировал в K-pop группе.
+Какой у тебя сценический образ? Чем ты запомнишься
+фанатам? Какую энергию принесёшь на сцену?
+
+Ответь на 7 вопросов и узнай свой результат!
+</p>
+
+<div class="chips">
+<span class="chip">✦ 7 вопросов</span>
+<span class="chip">✦ 2–3 минуты</span>
+<span class="chip">✦ 6 результатов</span>
+</div>
+
+<button class="primary" id="startBtn">
+Начать тест →
+</button>
+
+</section>
+
+<!-- ЭКРАН ВОПРОСОВ -->
+
+<section class="card hidden" id="quizScreen">
+
+<div class="topline">
+<div class="eyebrow">Найди свой образ</div>
+<div class="counter" id="counter"></div>
+</div>
+
+<div class="progress">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+
+<h2 class="question" id="questionText"></h2>
+
+<div class="answers" id="answers"></div>
+
+<div class="actions">
+<button class="secondary" id="backBtn">← Назад</button>
+<span class="hint">Выбери один вариант</span>
+<button class="primary" id="nextBtn" disabled>
+Далее →
+</button>
+</div>
+
+</section>
+
+<!-- ЭКРАН РЕЗУЛЬТАТА -->
+
+<section class="card hidden" id="resultScreen">
+
+<div class="eyebrow">Твой результат</div>
+
+<div class="result-icon" id="resultIcon">✦</div>
+
+<h2 id="resultTitle"></h2>
+
+<p class="description" id="resultSubtitle"></p>
+
+<div class="result-copy" id="resultDescription"></div>
+
+<div class="quote" id="resultQuote"></div>
+
+<div class="traits" id="resultTraits"></div>
+
+<div class="actions">
+<button class="primary" id="restartBtn">
+Пройти ещё раз ↻
+</button>
+
+<button class="secondary" id="shareBtn">
+Поделиться ↗
+</button>
+</div>
+
+</section>
+
+<div class="footer">
+A LITTLE TEST MADE WITH ✦ BY WEB GIFTS
+</div>
+
+</main>
+
+<script>
+
+// ВОПРОСЫ И ОТВЕТЫ
+
+const questions = [
+
+{
+text: "Ты выходишь на сцену. Что делаешь первым?",
+answers: [
+{
+text: "Мощно начинаю выступление",
+scores: {magnet:3, showman:1}
+},
+{
+text: "Улыбаюсь и ловлю контакт с залом",
+scores: {warm:3, showman:1}
+},
+{
+text: "Сразу показываю сложную хореографию",
+scores: {dancer:3, perfectionist:1}
+},
+{
+text: "Создаю интригу и держу паузу",
+scores: {style:2, magnet:1}
+}
+]
+},
+
+{
+text: "Во время репетиции команда не может повторить сложный момент. Ты…",
+answers: [
+{
+text: "Спокойно отрабатываю до идеала",
+scores: {perfectionist:3, dancer:1}
+},
+{
+text: "Поддерживаю всех и предлагаю попробовать вместе",
+scores: {warm:3}
+},
+{
+text: "Предлагаю изменить постановку и добавить драйва",
+scores: {showman:2, magnet:1}
+},
+{
+text: "Беру инициативу и показываю свой вариант",
+scores: {magnet:2, dancer:1}
+}
+]
+},
+
+{
+text: "Какой момент музыкального клипа тебе интереснее всего?",
+answers: [
+{
+text: "Яркий модный образ",
+scores: {style:3, magnet:1}
+},
+{
+text: "Сложная танцевальная сцена",
+scores: {dancer:3}
+},
+{
+text: "Сильный вокальный момент",
+scores: {warm:2, perfectionist:1}
+},
+{
+text: "Необычная атмосфера и визуальные эффекты",
+scores: {magnet:2, style:1}
+}
+]
+},
+
+{
+text: "Фанаты приготовили тебе сюрприз. Как реагируешь?",
+answers: [
+{
+text: "Устраиваю неожиданный ответный сюрприз",
+scores: {showman:2, magnet:1}
+},
+{
+text: "Благодарю каждого и запоминаю этот момент",
+scores: {warm:3}
+},
+{
+text: "Стараюсь ответить чем-то очень личным",
+scores: {warm:2, perfectionist:1}
+},
+{
+text: "Превращаю это в весёлый момент для всей группы",
+scores: {showman:3}
+}
+]
+},
+
+{
+text: "Какой музыкальный эксперимент ты бы попробовал?",
+answers: [
+{
+text: "Электронный звук и необычный бит",
+scores: {magnet:3, style:1}
+},
+{
+text: "Мягкую мелодию с сильным вокалом",
+scores: {warm:3}
+},
+{
+text: "Быстрый трек с мощной хореографией",
+scores: {dancer:3, showman:1}
+},
+{
+text: "Необычное сочетание жанров",
+scores: {style:2, perfectionist:1}
+}
+]
+},
+
+{
+text: "Перед важным выступлением осталось пять минут. Ты…",
+answers: [
+{
+text: "Сосредотачиваюсь и слушаю музыку",
+scores: {magnet:2, perfectionist:1}
+},
+{
+text: "Разминаюсь и повторяю движения",
+scores: {dancer:3}
+},
+{
+text: "Поднимаю настроение всей команде",
+scores: {showman:2, warm:1}
+},
+{
+text: "Проверяю каждую деталь образа",
+scores: {style:2, perfectionist:1}
+}
+]
+},
+
+{
+text: "Какой подарок от поклонников ты сохранил бы надолго?",
+answers: [
+{
+text: "Письмо с личной историей",
+scores: {warm:3, magnet:1}
+},
+{
+text: "Фанатский арт или необычный аксессуар",
+scores: {style:3}
+},
+{
+text: "Видео с лучшими моментами выступлений",
+scores: {dancer:2, showman:1}
+},
+{
+text: "Что-то сделанное своими руками",
+scores: {perfectionist:2, warm:1}
+}
+]
+}
+
+];
+
+// РЕЗУЛЬТАТЫ
+
+const results = {
+
+magnet: {
+name: "Сценический магнит",
+subtitle: "Яркий перформер, который умеет захватить внимание.",
+icon: "✦",
+description:
+"Ты умеешь задавать настроение с первых секунд. В тебе сочетаются смелость, собранность и любовь к необычным решениям. Тебе подходит сцена, где можно экспериментировать, удивлять и при этом оставаться собой. За эффектным образом скрывается человек, который ценит искренность и внимание к деталям.",
+quote: "«Сначала зажигаю сцену, потом оставляю людям личный свет».",
+traits: ["Харизма", "Смелость", "Креативность", "Самообладание"]
+},
+
+dancer: {
+name: "Главный танцор",
+subtitle: "Точность, энергия и движение — твоя стихия.",
+icon: "✧",
+description:
+"Ты выражаешь себя через движение и любишь видеть результат своих усилий. Репетиции для тебя — возможность стать лучше. На сцене ты собранный, энергичный и заметный. Твой стиль — говорить без лишних слов, используя каждый бит.",
+quote: "«Пусть за меня говорит каждый шаг».",
+traits: ["Дисциплина", "Энергия", "Точность", "Выносливость"]
+},
+
+warm: {
+name: "Эмоциональный вокалист",
+subtitle: "Твой талант — передавать настроение и объединять людей.",
+icon: "♡",
+description:
+"Ты тонко чувствуешь атмосферу и умеешь поддержать окружающих. Тебе важно, чтобы музыка вызывала настоящие эмоции. Фанаты ценили бы в тебе открытость, душевность и умение превращать обычный момент в особенный.",
+quote: "«Самая сильная нота — та, в которой есть чувство».",
+traits: ["Искренность", "Эмпатия", "Чувствительность", "Теплота"]
+},
+
+style: {
+name: "Икона стиля",
+subtitle: "У тебя свой визуальный язык и смелый вкус.",
+icon: "◇",
+description:
+"Ты замечаешь детали, любишь необычные сочетания и не боишься выделяться. Для тебя образ — это ещё один способ рассказать о себе. Ты умеешь превращать идеи в запоминающуюся эстетику и задавать настроение даже без слов.",
+quote: "«Мой стиль — это мой способ говорить».",
+traits: ["Вкус", "Индивидуальность", "Воображение", "Смелость"]
+},
+
+showman: {
+name: "Энергичный шоумен",
+subtitle: "Ты заряжаешь зал и превращаешь выступление в праздник.",
+icon: "⚡",
+description:
+"Ты любишь движение, неожиданные идеи и живую реакцию людей. Твоя сильная сторона — энергия, чувство момента и способность вовлечь окружающих. С тобой даже обычная репетиция может стать ярким событием.",
+quote: "«Если есть сцена — значит, пора создавать момент».",
+traits: ["Энергия", "Юмор", "Общительность", "Импровизация"]
+},
+
+perfectionist: {
+name: "Тихий перфекционист",
+subtitle: "За спокойствием скрываются характер и большая работа.",
+icon: "✺",
+description:
+"Ты не всегда стремишься быть в центре внимания, но серьёзно относишься к тому, что делаешь. Тебе важно качество, а не просто эффект. Ты замечаешь мелочи, умеешь концентрироваться и постепенно доводишь задумку до сильного результата.",
+quote: "«Лучший результат складывается из маленьких точных шагов».",
+traits: ["Внимательность", "Терпение", "Ответственность", "Упорство"]
+}
+
+};
+
+// ПЕРЕМЕННЫЕ
+
+let currentQuestion = 0;
+let selectedAnswers = Array(questions.length).fill(null);
+
+const startScreen = document.getElementById("startScreen");
+const quizScreen = document.getElementById("quizScreen");
+const resultScreen = document.getElementById("resultScreen");
+
+const questionText = document.getElementById("questionText");
+const answersBox = document.getElementById("answers");
+const counter = document.getElementById("counter");
+const progressFill = document.getElementById("progressFill");
+
+const backBtn = document.getElementById("backBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+// ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
+
+function showScreen(screen) {
+
+  startScreen.classList.add("hidden");
+  quizScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+
+  screen.classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+// ОТОБРАЖЕНИЕ ВОПРОСА
+
+function renderQuestion() {
+
+  const q = questions[currentQuestion];
+
+  counter.textContent =
+    `ВОПРОС ${currentQuestion + 1} / ${questions.length}`;
+
+  progressFill.style.width =
+    `${(currentQuestion / questions.length) * 100}%`;
+
+  questionText.textContent = q.text;
+
+  answersBox.innerHTML = "";
+
+  q.answers.forEach((answer, index) => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.className =
+      "answer" +
+      (selectedAnswers[currentQuestion] === index
+        ? " selected"
+        : "");
+
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = String.fromCharCode(65 + index);
+
+    const label = document.createElement("span");
+    label.textContent = answer.text;
+
+    button.append(letter, label);
+
+    button.addEventListener("click", () => {
+
+      selectedAnswers[currentQuestion] = index;
+
+      renderQuestion();
+
+    });
+
+    answersBox.appendChild(button);
+
+  });
+
+  backBtn.disabled = currentQuestion === 0;
+
+  nextBtn.disabled =
+    selectedAnswers[currentQuestion] === null;
+
+  nextBtn.textContent =
+    currentQuestion === questions.length - 1
+      ? "Узнать результат ✦"
+      : "Далее →";
+
+}
+
+// ПОДСЧЁТ РЕЗУЛЬТАТА
+
+function calculateResult() {
+
+  const totals = {};
+
+  Object.keys(results).forEach(key => {
+    totals[key] = 0;
+  });
+
+  selectedAnswers.forEach((answerIndex, questionIndex) => {
+
+    const scores =
+      questions[questionIndex].answers[answerIndex].scores;
+
+    Object.entries(scores).forEach(([key, points]) => {
+
+      totals[key] += points;
+
+    });
+
+  });
+
+  const order = [
+    "magnet",
+    "dancer",
+    "warm",
+    "style",
+    "showman",
+    "perfectionist"
+  ];
+
+  let winner = order[0];
+
+  order.forEach(key => {
+
+    if (totals[key] > totals[winner]) {
+      winner = key;
+    }
+
+  });
+
+  return results[winner];
+
+}
+
+// ПОКАЗ РЕЗУЛЬТАТА
+
+function showResult() {
+
+  const result = calculateResult();
+
+  document.getElementById("resultIcon").textContent =
+    result.icon;
+
+  document.getElementById("resultTitle").textContent =
+    result.name;
+
+  document.getElementById("resultSubtitle").textContent =
+    result.subtitle;
+
+  document.getElementById("resultDescription").textContent =
+    result.description;
+
+  document.getElementById("resultQuote").textContent =
+    result.quote;
+
+  const traits =
+    document.getElementById("resultTraits");
+
+  traits.innerHTML = "";
+
+  result.traits.forEach(trait => {
+
+    const span = document.createElement("span");
+
+    span.className = "trait";
+    span.textContent = trait;
+
+    traits.appendChild(span);
+
+  });
+
+  progressFill.style.width = "100%";
+
+  showScreen(resultScreen);
+
+}
+
+// НАЧАТЬ ТЕСТ
+
+document.getElementById("startBtn")
+.addEventListener("click", () => {
+
+  currentQuestion = 0;
+
+  selectedAnswers =
+    Array(questions.length).fill(null);
+
+  showScreen(quizScreen);
+
+  renderQuestion();
+
+});
+
+// НАЗАД
+
+backBtn.addEventListener("click", () => {
+
+  if (currentQuestion > 0) {
+
+    currentQuestion--;
+
+    renderQuestion();
+
+  }
+
+});
+
+// ДАЛЕЕ
+
+nextBtn.addEventListener("click", () => {
+
+  if (selectedAnswers[currentQuestion] === null) {
+    return;
+  }
+
+  if (currentQuestion < questions.length - 1) {
+
+    currentQuestion++;
+
+    renderQuestion();
+
+  } else {
+
+    showResult();
+
+  }
+
+});
+
+// ПОВТОРНОЕ ПРОХОЖДЕНИЕ
+
+document.getElementById("restartBtn")
+.addEventListener("click", () => {
+
+  currentQuestion = 0;
+
+  selectedAnswers =
+    Array(questions.length).fill(null);
+
+  showScreen(quizScreen);
+
+  renderQuestion();
+
+});
+
+// ПОДЕЛИТЬСЯ РЕЗУЛЬТАТОМ
+
+document.getElementById("shareBtn")
+.addEventListener("click", async () => {
+
+  const title =
+    document.getElementById("resultTitle").textContent;
+
+  const text =
+    `Мой результат в тесте «Какой ты K-pop айдол?» — ${title}!`;
+
+  if (navigator.share) {
+
+    try {
+
+      await navigator.share({
+        title: "Мой результат",
+        text: text,
+        url: window.location.href
+      });
+
+    } catch (error) {
+      // Пользователь закрыл меню отправки.
+    }
+
+  } else if (navigator.clipboard) {
+
+    try {
+
+      await navigator.clipboard.writeText(
+        `${text} ${window.location.href}`
+      );
+
+      document.getElementById("shareBtn").textContent =
+        "Скопировано ✓";
+
+    } catch (error) {
+
+      window.prompt("Скопируй результат:", text);
+
+    }
+
+  } else {
+
+    window.prompt("Скопируй результат:", text);
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
